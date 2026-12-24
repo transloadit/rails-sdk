@@ -2,7 +2,8 @@ name: CI
 on: push
 jobs:
   ci:
-    runs-on: ubuntu-latest
+    # Ruby 2.x and the pinned setup-ruby need an image that they support.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
