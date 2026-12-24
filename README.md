@@ -339,6 +339,14 @@ def example_json
 end
 ```
 
+### API coverage
+
+Contributors can run `bundle exec ruby script/api_coverage.rb` to see which public API
+operations the SDK cannot call yet. It fails when a public method has no recorded call or when
+the result differs from `script/api_coverage.baseline`. Run it with `--update` to accept a new
+result. Use the latest `transloadit` gem, as that gem sends the requests. No API calls are made;
+set `TRANSLOADIT_OPENAPI` to a local copy of the API document to work offline.
+
 ## Compatibility
 
 At a minimum, this gem should work on MRI 2.3.0, 2.2.0, 2.1.0, Rubinius, and JRuby.
